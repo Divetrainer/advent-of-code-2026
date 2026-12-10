@@ -30,16 +30,24 @@ def counts(inventory):
     for inv in inventory:
         count = 0
         value = inv
-        check = True
-        while check:
-            for i in range(len(inventory)-1):
-                if value == inventory[i]:
-                    count +=1
-            check = False
-        counts[count] = value
+        for i in range(len(inventory)-1):
+            if value == inventory[i]:
+                count +=1
+        counts[value] = count
     return counts
 
+def solution(counts):
+    top3_keys = []
+    top3_values = []
+    for key, value in counts.items():
+        if value < 3:
+            top3_keys.append(key)
+            top3_values.append(value)
+    return top3_keys, top3_values
 
+## for the solution
+# you have to change the value search to be:
+#   >5 for most boxes
+#   <3 for the least boxes
 
-
-print(counts(inventory(aoc_input(test_path))))
+print(solution(counts(inventory(aoc_input(path)))))
